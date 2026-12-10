@@ -51,13 +51,44 @@ CREATE TABLE IF NOT EXISTS categories(
     PRIMARY KEY(id)
 );
 
+CREATE TABLE IF NOT EXISTS load_log (
+    id            SERIAL,
+    business_date DATE UNIQUE NOT NULL,
+    rows_inserted INT,
+    PRIMARY KEY(id)
+);
+
+
+-- CREATE TABLE IF NOT EXISTS transactions(
+--     id SERIAL,
+--     --"timestamp" TIMESTAMP,
+--     amt DECIMAL(20, 10) CHECK(amt >=0),
+--     trans_num VARCHAR(100),
+--     unix_time INTEGER CHECK (unix_time>=0) ,
+--     is_fraud INTEGER CHECK(is_fraud in (0,1)),
+--     lat DOUBLE PRECISION,
+--     long DOUBLE PRECISION,
+--     card_id INTEGER NOT NULL,
+--     merchant_id INTEGER,
+--     category_id INTEGER,
+--     trans_year INTEGER,
+--     trans_month INTEGER,
+--     trans_day INTEGER,
+--     trans_time TIME,
+--     part_day VARCHAR(50),
+--     PRIMARY KEY(id),
+--     FOREIGN KEY(card_id) REFERENCES cards(id),
+--     FOREIGN KEY(merchant_id) REFERENCES merchants(id),
+--     FOREIGN KEY(category_id) REFERENCES categories(id)
+    
+-- );
 
 CREATE TABLE IF NOT EXISTS transactions(
     id SERIAL,
     --"timestamp" TIMESTAMP,
     amt DECIMAL(20, 10) CHECK(amt >=0),
     trans_num VARCHAR(100),
-    unix_time INTEGER CHECK (unix_time>=0) ,
+    unix_time INTEGER CHECK (unix_time>=0),
     is_fraud INTEGER CHECK(is_fraud in (0,1)),
     lat DOUBLE PRECISION,
     long DOUBLE PRECISION,
@@ -69,14 +100,13 @@ CREATE TABLE IF NOT EXISTS transactions(
     trans_day INTEGER,
     trans_time TIME,
     part_day VARCHAR(50),
+    load_id INT,
     PRIMARY KEY(id),
+    FOREIGN KEY(load_id) REFERENCES load_log(id),
     FOREIGN KEY(card_id) REFERENCES cards(id),
     FOREIGN KEY(merchant_id) REFERENCES merchants(id),
     FOREIGN KEY(category_id) REFERENCES categories(id)
-    
 );
-
-
 
 
 CREATE TABLE IF NOT EXISTS "all"(
@@ -112,7 +142,7 @@ CREATE TABLE IF NOT EXISTS "all"(
     part_day VARCHAR(50)
 );
 -- Здесь нужно поправить порядок таблиц, CHECK, типы данных для PostgreSQL
-\copy "all" FROM '/data/df.csv' DELIMITER ',' CSV HEADER ENCODING 'UTF-8';
+\copy "all" FROM 'data/df.csv' DELIMITER ',' CSV HEADER ENCODING 'UTF-8';
 
 --ALTER TABLE "all" DROP COLUMN "Unnamed: 0";
 

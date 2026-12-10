@@ -1,0 +1,134 @@
+[2026-12-09T16:37:06.316+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-09T16:37:06.657+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: hw2.gen_data manual__2026-12-09T16:30:46+00:00 [queued]>
+[2026-12-09T16:37:06.693+0000] {taskinstance.py:2603} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: hw2.gen_data manual__2026-12-09T16:30:46+00:00 [queued]>
+[2026-12-09T16:37:06.695+0000] {taskinstance.py:2856} INFO - Starting attempt 2 of 3
+[2026-12-09T16:37:06.744+0000] {taskinstance.py:2879} INFO - Executing <Task(_PythonDecoratedOperator): gen_data> on 2026-12-09 16:30:46+00:00
+[2026-12-09T16:37:06.868+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=764) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-09T16:37:06.871+0000] {standard_task_runner.py:72} INFO - Started process 766 to run task
+[2026-12-09T16:37:06.881+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'hw2', 'gen_data', 'manual__2026-12-09T16:30:46+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/dags/hw2.py', '--cfg-path', '/tmp/tmpf6dywg0f']
+[2026-12-09T16:37:06.887+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask gen_data
+[2026-12-09T16:37:07.535+0000] {task_command.py:467} INFO - Running <TaskInstance: hw2.gen_data manual__2026-12-09T16:30:46+00:00 [running]> on host 37818b89293f
+[2026-12-09T16:37:08.310+0000] {taskinstance.py:3122} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='hw2' AIRFLOW_CTX_TASK_ID='gen_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-09T16:30:46+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-09T16:30:46+00:00'
+[2026-12-09T16:37:08.328+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-12-09T16:37:17.205+0000] {job.py:229} INFO - Heartbeat recovered after 12.46 seconds
+[2026-12-09T16:37:36.830+0000] {job.py:229} INFO - Heartbeat recovered after 19.72 seconds
+[2026-12-09T16:37:37.626+0000] {logging_mixin.py:190} INFO - File /opt/sparkov/output/customers.csv already exists. Overwrite? (y/N)
+[2026-12-09T16:37:37.629+0000] {taskinstance.py:3301} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/decorators/base.py", line 266, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dags/hw2.py", line 61, in gen_data
+    raise RuntimeError(f"datagen упал (код {result.returncode}):\n{result.stderr}")
+RuntimeError: datagen упал (код 1):
+Traceback (most recent call last):
+  File "/opt/sparkov/datagen.py", line 42, in <module>
+    agree = input(f"File {customers_out_file} already exists. Overwrite? (y/N)")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+
+[2026-12-09T16:37:37.691+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=hw2, task_id=gen_data, run_id=manual__2026-12-09T16:30:46+00:00, execution_date=20261209T163046, start_date=20261209T163706, end_date=20261209T163737
+[2026-12-09T16:37:37.728+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-09T16:37:37.729+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 7 for task gen_data (datagen упал (код 1):
+Traceback (most recent call last):
+  File "/opt/sparkov/datagen.py", line 42, in <module>
+    agree = input(f"File {customers_out_file} already exists. Overwrite? (y/N)")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+; 766)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 2995, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3149, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3173, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 762, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/decorators/base.py", line 266, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dags/hw2.py", line 61, in gen_data
+    raise RuntimeError(f"datagen упал (код {result.returncode}):\n{result.stderr}")
+RuntimeError: datagen упал (код 1):
+Traceback (most recent call last):
+  File "/opt/sparkov/datagen.py", line 42, in <module>
+    agree = input(f"File {customers_out_file} already exists. Overwrite? (y/N)")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+
+[2026-12-09T16:37:37.808+0000] {local_task_job_runner.py:261} INFO - Task exited with return code 1
+[2026-12-09T16:37:37.916+0000] {taskinstance.py:3891} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T16:37:37.921+0000] {local_task_job_runner.py:240} INFO - ::endgroup::

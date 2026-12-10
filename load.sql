@@ -48,8 +48,15 @@ CREATE INDEX IF NOT EXISTS idx_categories_join ON categories (COALESCE(category:
 -- =====================================================================
 -- 4. ВСТАВКА ДАННЫХ
 -- =====================================================================
-INSERT INTO holders (first, last, job, gender, dob, zip)
-    SELECT first, last, job, gender, dob, zip FROM "all"
+
+INSERT INTO load_log(business_date, rows_inserted)
+VALUES (CURRENT_DATE, (SELECT COUNT(*) FROM "all"))
+ON CONFLICT (business_date) DO NOTHING;
+
+
+
+INSERT INTO holders (first, last, job, gender, dob, zip, age)
+    SELECT first, last, job, gender, dob, zip, age FROM "all"
     ON CONFLICT (first, last, job, gender, dob, zip) DO NOTHING;
 
 INSERT INTO cards (cc_num, holder_id)
@@ -79,10 +86,13 @@ INSERT INTO categories(category)
     SELECT category FROM "all"
     ON CONFLICT (category) DO NOTHING;
 
-INSERT INTO transactions(amt, trans_num, unix_time, is_fraud, lat, long, card_id, merchant_id, category_id, trans_year, trans_month, trans_day, trans_time, part_day)
+
+INSERT INTO transactions(amt, trans_num, unix_time, is_fraud, lat, long, card_id, merchant_id, category_id, trans_year,
+  trans_month, trans_day, trans_time, part_day, load_id)
     SELECT "all".amt, "all".trans_num, "all".unix_time, "all".is_fraud, "all".lat, "all".long, 
            cards.id, merchants.id, categories.id, "all".trans_year, "all".trans_month, 
-           "all".trans_day, "all".trans_time, "all".part_day 
+           "all".trans_day, "all".trans_time, "all".part_day,
+           (SELECT id FROM load_log WHERE business_date = CURRENT_DATE)
     FROM "all" 
     JOIN cards 
       ON COALESCE("all".cc_num::text, '__NULL__') = COALESCE(cards.cc_num::text, '__NULL__') 
@@ -94,4 +104,13 @@ INSERT INTO transactions(amt, trans_num, unix_time, is_fraud, lat, long, card_id
       ON COALESCE("all".category::text, '__NULL__') = COALESCE(categories.category::text, '__NULL__')
     ON CONFLICT (trans_num) DO NOTHING;
 
-DROP TABLE "all"; (Оставил закомментированным)
+
+
+-- Что такое? COALESCE(cc_num::text, '__NULL__'). Эта конструкция решает проблему сравнения
+-- пустых значений (NULL) в SQL. Приведение ::text делает типы данных в обеих таблицах одинаковыми
+-- (строковыми), а функция COALESCE подменяет пустоту (NULL) на текстовую заглушку '__NULL__'. 
+--Это нужно, потому что в SQL обычное равенство NULL = NULL не работает (возвращает неизвестность), 
+--из-за чего строки с пустыми значениями теряются при JOIN. Заменив NULL на заглушку, 
+-- мы заставляем базу использовать быстрое обычное равенство =, которое может применять индексы, 
+-- что спасает от зависаний и потери данных.
+
